@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ice Cream Shop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff9f9;
+}
+
+/* HEADER */
+header {
+    background: #ff476f;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    background: #ff7387;
+}
+
+nav a {
+    flex: 1;
+    text-align: center;
+    padding: 15px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    background: #ff476f;
+}
+
+/* PRODUCTS */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    overflow: hidden;
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.card h3 {
+    margin: 10px 0;
+}
+
+.price {
+    color: #ff476f;
+    font-weight: bold;
+}
+
+button {
+    margin: 10px;
+    padding: 10px 15px;
+    background: #ff476f;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+/* FOOTER */
+footer {
+    background: #ff476f;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍦 Ice Cream World</h1>
+    <p>Fresh & Delicious Ice Creams</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="flavours.html">Flavours</a>
+    <a href="offers.html">Offers</a>
+    <a href="cart.html">Cart</a>
+</nav>
+
+<div class="products">
+
+    <div class="card">
+        <img src="C:\Users\akshitha b\OneDrive\Pictures\Screenshots\Screenshot 2025-12-23 125234.png">
+        <h3>Vanilla</h3>
+        <p class="price">₹120</p>
+        <button onclick="addToCart('Vanilla',120)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="C:\Users\akshitha b\OneDrive\Pictures\Screenshots\Screenshot 2025-12-23 125134.png">
+        <h3>Chocolate</h3>
+        <p class="price">₹150</p>
+        <button onclick="addToCart('Chocolate',150)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="C:\Users\akshitha b\OneDrive\Pictures\Screenshots\Screenshot 2025-12-23 125108.png">
+        <h3>Strawberry</h3>
+        <p class="price">₹130</p>
+       <button onclick="addToCart('Strawberry',130)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="C:\Users\akshitha b\OneDrive\Pictures\Screenshots\Screenshot 2025-12-23 125554.png">
+        <h3>Butterscotch</h3>
+        <p class="price">₹160</p>
+        <button onclick="addToCart('Butterscotch',160)">Add to Cart</button>
+    </div>
+
+</div>
+<footer>
+    © 2025 Ice Cream World
+</footer>
+<script>
+function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push({ name: name, price: price });
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert(name + " added to cart!");
+}
+</script>
+</body>
+</html>

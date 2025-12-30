@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cart</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+    font-family: Arial;
+    background: #FDB5CE;
+    padding: 30px;
+}
+h1 {
+    text-align: center;
+}
+.item {
+    background: white;
+    padding: 15px;
+    margin: 10px auto;
+    max-width: 400px;
+    border-radius: 8px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+.total {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 20px;
+}
+button {
+    background: #ff476f;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+a {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🛒 Your Cart</h1>
+
+<div id="cartItems"></div>
+
+<div class="total" id="totalPrice"></div>
+
+<button onclick="clearCart()">Clear Cart</button>
+
+<a href="index.html">⬅ Back to Home</a>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let cartDiv = document.getElementById("cartItems");
+let total = 0;
+
+if (cart.length === 0) {
+    cartDiv.innerHTML = "<p style='text-align:center'>Cart is empty</p>";
+} else {
+    cart.forEach(item => {
+        cartDiv.innerHTML += `
+            <div class="item">
+                <strong>${item.name}</strong><br>
+                Price: ₹${item.price}
+            </div>
+        `;
+        total += item.price;
+    });
+
+    document.getElementById("totalPrice").innerText =
+        "Total Amount: ₹" + total;
+}
+
+function clearCart() {
+    localStorage.removeItem("cart");
+    location.reload();
+}
+</script>
+
+</body>
+</html>
